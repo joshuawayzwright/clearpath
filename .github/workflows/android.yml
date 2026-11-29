@@ -1,0 +1,51 @@
+name: Android build
+
+# Builds a debug APK (install on any phone) and a release AAB (upload to Google Play).
+# The AAB is signed when these repository secrets exist:
+#   ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm test
+      - name: Copy the game into the Android project
+        run: npx cap sync android
+      - name: Restore signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        if: env.KEYSTORE_B64 != ''
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/clearpath.keystore"
+          echo "CLEARPATH_KEYSTORE_PATH=$RUNNER_TEMP/clearpath.keystore" >> "$GITHUB_ENV"
+      - name: Build APK and AAB
+        working-directory: android
+        env:
+          CLEARPATH_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          CLEARPATH_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          CLEARPATH_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: ./gradlew assembleDebug bundleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clearpath-debug-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clearpath-release-aab
+          path: android/app/build/outputs/bundle/release/app-release.aab

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#16202A"/><g transform="translate(512 512) scale(1) translate(-512 -512)">
+  <g fill="#3A4756"><circle cx="332" cy="332" r="13"/><circle cx="452" cy="332" r="13"/><circle cx="572" cy="332" r="13"/><circle cx="692" cy="332" r="13"/><circle cx="332" cy="452" r="13"/><circle cx="452" cy="452" r="13"/><circle cx="572" cy="452" r="13"/><circle cx="692" cy="452" r="13"/><circle cx="332" cy="572" r="13"/><circle cx="452" cy="572" r="13"/><circle cx="572" cy="572" r="13"/><circle cx="692" cy="572" r="13"/><circle cx="332" cy="692" r="13"/><circle cx="452" cy="692" r="13"/><circle cx="572" cy="692" r="13"/><circle cx="692" cy="692" r="13"/></g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="64">
+    <path d="M332 600 V452 H572 V312" stroke="#5D95F2"/>
+    <path d="M692 452 V692 H452" stroke="#F0A04C"/>
+  </g>
+  <path d="M572 196 L652 316 H492 Z" fill="#5D95F2" stroke="#5D95F2" stroke-width="16" stroke-linejoin="round"/>
+  <path d="M352 692 L462 617 V767 Z" transform="translate(0 0)" fill="#F0A04C" stroke="#F0A04C" stroke-width="16" stroke-linejoin="round"/></g></svg>

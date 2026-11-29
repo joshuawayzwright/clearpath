@@ -1,0 +1,15 @@
+node_modules/
+*.log
+.DS_Store
+# Android build outputs and local config
+android/.gradle/
+android/build/
+android/app/build/
+android/capacitor-cordova-android-plugins/build/
+android/local.properties
+android/app/release/
+*.keystore
+*.jks
+keystore.properties
+# test output
+tests/output/

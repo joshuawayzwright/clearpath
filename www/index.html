@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Clearpath</title>
+<meta name="description" content="An ad-free arrow puzzle with endless levels. Tap each arrow to slide it off the board in the right order.">
+<meta name="theme-color" content="#E7ECF1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E141A" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div class="app">
+  <div class="bar">
+    <button class="iconbtn" id="menuBtn" aria-label="Levels and settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/></svg>
+    </button>
+    <div class="level" id="levelLabel"><small>Level</small>1</div>
+    <div class="hearts right" id="hearts" aria-label="Hearts left"></div>
+  </div>
+  <div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+  <div class="board" id="boardWrap">
+    <canvas id="cv" aria-label="Puzzle board. Tap an arrow to send it off the board."></canvas>
+    <button class="fit" id="fitBtn" hidden>Fit board</button>
+    <div class="overlay" id="overlay" hidden>
+      <div class="card">
+        <div class="stars" id="ovStars"></div>
+        <h2 id="ovTitle">Board clear</h2>
+        <p id="ovText"></p>
+        <div class="row"><button id="ovAlt">Replay</button><button class="primary" id="ovBtn">Next level</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="count" id="count"><b>0</b> arrows left</div>
+    <button id="hintBtn">Hint · 3</button>
+    <button class="iconbtn" id="restartBtn" aria-label="Restart level">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4.5h4.5"/></svg>
+    </button>
+  </div>
+  <p class="hint" id="tip">Tap an arrow to slide it off the board. Blocked arrows cost a heart.</p>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="panel" role="dialog" aria-label="Levels and settings">
+    <header><h3>Clearpath</h3><button id="closeSheet">Close</button></header>
+    <div class="stats" id="stats"></div>
+    <div class="daily">
+      <div><strong>Daily puzzle</strong><span id="dailyText">A new hard board every day.</span></div>
+      <button class="primary" id="dailyBtn">Play</button>
+    </div>
+    <div class="toggles">
+      <button id="soundBtn" aria-pressed="true">Sound</button>
+      <button id="vibBtn" aria-pressed="true">Vibration</button>
+    </div>
+    <p class="label">Levels · every 5th is a hard level</p>
+    <div class="grid" id="levelGrid"></div>
+  </div>
+</div>
+<script src="js/engine.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

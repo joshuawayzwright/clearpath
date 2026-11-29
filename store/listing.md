@@ -1,0 +1,31 @@
+# Google Play listing: Clearpath
+
+**App name** (30 max): Clearpath: Arrow Puzzle
+
+**Short description** (80 max):
+Ad-free arrow puzzles. Endless levels that get harder. Clear the board in order.
+
+**Full description:**
+Tap an arrow and it slides off the board. If another arrow is in its way, it bumps and you lose a heart. Find the right order and clear every arrow.
+
+Clearpath has no ads. Not between levels, not for extra hints, not ever.
+
+• Endless levels, each one built for that level number
+• Gets harder as you go: bigger boards, longer arrows, tighter traps
+• A hard level every 5th round
+• Every board is guaranteed to be solvable
+• A new daily puzzle every day
+• Stars for clearing a board without mistakes, and a bonus hint when you do
+• Pinch to zoom on big boards
+• Light and dark themes, sound and vibration switches
+• Works offline, no account, no data collected
+
+**Category:** Puzzle
+**Tags:** Logic, Offline, Single player
+**Contains ads:** No
+**Data safety:** No data collected or shared
+
+Graphics:
+- App icon: `store/play-icon-512.png`
+- Phone screenshots: `store/screenshots/`
+- A feature graphic (1024×500) still needs to be made.

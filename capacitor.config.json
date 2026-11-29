@@ -1,0 +1,14 @@
+{
+  "appId": "com.wrightwayz.clearpath",
+  "appName": "Clearpath",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#0E141A",
+    "allowMixedContent": false,
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "css", "style": "DEFAULT" },
+    "SplashScreen": { "launchAutoHide": false, "androidScaleType": "CENTER_CROP", "showSpinner": false }
+  }
+}
