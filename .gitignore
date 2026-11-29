@@ -13,3 +13,4 @@ android/app/release/
 keystore.properties
 # test output
 tests/output/
+Clearpath-*.apk
