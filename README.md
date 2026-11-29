@@ -29,7 +29,7 @@ Clearpath follows The Solo Service Provider brand rules in `brand-assets/BRAND-R
 | `android/` | Native Android project made by [Capacitor](https://capacitorjs.com) |
 | `assets/` | Source art for the app icon and splash screens |
 | `www/img/solo-badge.jpg` | The approved SOLO badge, downscaled from the 1254px master. Never edit or enlarge it. |
-| `scripts/` | Icon and Play Store screenshot generators |
+| `scripts/` | Generators for the icon, Play Store screenshots and feature graphic |
 | `store/` | Play Store listing text, icon and screenshots |
 | `tests/` | Generator unit tests and a browser playtest |
 

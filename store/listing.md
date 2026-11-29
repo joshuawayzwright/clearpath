@@ -34,4 +34,4 @@ Made by The Solo Service Provider on the Gold Coast.
 Graphics:
 - App icon: `store/play-icon-512.png`
 - Phone screenshots: `store/screenshots/`
-- A feature graphic (1024×500) still needs to be made.
+- Feature graphic (1024×500, no transparency): `store/feature-graphic.png`. Remake it with `node scripts/feature-graphic.js`.
