@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Clearpath</title>
 <meta name="description" content="An ad-free arrow puzzle with endless levels. Tap each arrow to slide it off the board in the right order.">
-<meta name="theme-color" content="#E7ECF1" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0E141A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0A0A0A">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
@@ -49,7 +48,7 @@
 
 <div class="sheet" id="sheet" hidden>
   <div class="panel" role="dialog" aria-label="Levels and settings">
-    <header><h3>Clearpath</h3><button id="closeSheet">Close</button></header>
+    <header><div class="publisher"><img src="img/solo-badge.jpg" alt="The Solo Service Provider"><div><h3>Clearpath</h3><small>A game by The Solo Service Provider</small></div></div><button id="closeSheet">Close</button></header>
     <div class="stats" id="stats"></div>
     <div class="daily">
       <div><strong>Daily puzzle</strong><span id="dailyText">A new hard board every day.</span></div>
@@ -62,6 +61,13 @@
     <p class="label">Levels · every 5th is a hard level</p>
     <div class="grid" id="levelGrid"></div>
   </div>
+</div>
+<div class="intro" id="intro" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="64"><path d="M332 600 V452 H572 V312" stroke="#D4AF37"/><path d="M692 452 V692 H452" stroke="#0087FF"/></g><path d="M572 196 L652 316 H492 Z" fill="#D4AF37" stroke="#D4AF37" stroke-width="16" stroke-linejoin="round"/><path d="M352 692 L462 617 V767 Z" fill="#0087FF" stroke="#0087FF" stroke-width="16" stroke-linejoin="round"/></svg>
+  <h1>Clearpath</h1>
+  <div class="rule"></div>
+  <p>A game by</p>
+  <img src="img/solo-badge.jpg" alt="The Solo Service Provider">
 </div>
 <script src="js/engine.js"></script>
 <script src="js/game.js"></script>

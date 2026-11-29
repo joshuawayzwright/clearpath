@@ -9,10 +9,10 @@ def signingValue = { String key, String envKey -> keystoreProps.getProperty(key)
 def releaseStore = signingValue('storeFile', 'CLEARPATH_KEYSTORE_PATH')
 
 android {
-    namespace = "com.wrightwayz.clearpath"
+    namespace = "au.com.thesoloserviceprovider.clearpath"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.wrightwayz.clearpath"
+        applicationId "au.com.thesoloserviceprovider.clearpath"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         // Bump versionCode on every Play Store upload; versionName is what players see.

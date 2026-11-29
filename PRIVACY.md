@@ -1,5 +1,7 @@
 # Clearpath privacy policy
 
+Clearpath is published by The Solo Service Provider.
+
 Last updated: 29 November 2026
 
 Clearpath does not collect, store or share any personal data.
@@ -9,4 +11,4 @@ Clearpath does not collect, store or share any personal data.
 - Your progress (levels reached, stars, hints and settings) is saved only on your device. Uninstalling the app or clearing its data deletes it.
 - The app uses the vibration permission only for tap feedback, and you can turn that off in the menu.
 
-Questions: contact the developer at [your contact email].
+Questions: email hello@thesoloserviceprovider.com.au.

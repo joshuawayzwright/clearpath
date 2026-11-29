@@ -1,14 +1,14 @@
 {
-  "appId": "com.wrightwayz.clearpath",
+  "appId": "au.com.thesoloserviceprovider.clearpath",
   "appName": "Clearpath",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#0E141A",
+    "backgroundColor": "#0A0A0A",
     "allowMixedContent": false,
     "webContentsDebuggingEnabled": false
   },
   "plugins": {
-    "SystemBars": { "insetsHandling": "css", "style": "DEFAULT" },
+    "SystemBars": { "insetsHandling": "css", "style": "DARK" },
     "SplashScreen": { "launchAutoHide": false, "androidScaleType": "CENTER_CROP", "showSpinner": false }
   }
 }

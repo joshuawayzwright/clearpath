@@ -18,12 +18,15 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   });
   const pg=await ctx.newPage();const errors=[];
   pg.on('pageerror',e=>errors.push(e.message));pg.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
-  await pg.goto(url);await pg.waitForTimeout(500);
+  await pg.goto(url);await pg.waitForTimeout(300);
+  ok(await pg.isVisible('#intro')&&await pg.evaluate(()=>document.querySelector('#intro img').naturalWidth>0),'launch screen shows the SOLO badge');
+  await pg.waitForTimeout(2000);
+  ok(!(await pg.isVisible('#intro')),'launch screen closes by itself');
   const tap=p=>pg.touchscreen.tap(p.x,p.y);
   const overlayShown=()=>pg.evaluate(()=>!document.getElementById('overlay').hidden);
 
   ok(await pg.evaluate(()=>window.__native.splashHidden),'splash screen is hidden after start');
-  const fontsOk=await pg.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 20px Sora')&&document.fonts.check('400 14px Inter')});
+  const fontsOk=await pg.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 20px Rajdhani')&&document.fonts.check('400 14px Inter')});
   ok(fontsOk,'bundled fonts load offline');
 
   // play levels 1-6 (level 5 is a hard level) with real taps
@@ -53,6 +56,7 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   // Android back button: closes the menu first, then exits
   await pg.click('#menuBtn');await pg.waitForTimeout(150);
   ok(await pg.isVisible('#sheet'),'menu opens');
+  ok(await pg.evaluate(()=>{const i=document.querySelector('.publisher img');return i.naturalWidth>0&&i.alt==='The Solo Service Provider'}),'menu shows the publisher badge');
   await pg.screenshot({path:outDir+'/menu.png'});
   await pg.evaluate(()=>window.__native.back());await pg.waitForTimeout(100);
   ok(!(await pg.isVisible('#sheet'))&&!(await pg.evaluate(()=>window.__native.exited)),'back button closes the menu');
@@ -82,7 +86,7 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   const c2=await browser.newContext({viewport:{width:360,height:640},deviceScaleFactor:2,colorScheme:'dark',hasTouch:true,isMobile:true});
   const p2=await c2.newPage();const e2=[];p2.on('pageerror',e=>e2.push(e.message));
   await p2.addInitScript(()=>localStorage.setItem('clearpath.v2',JSON.stringify({level:60,best:60,stars:{},hints:3,sound:true,vib:true,daily:{},cleared:59,flawless:10})));
-  await p2.goto(url);await p2.waitForTimeout(500);await p2.screenshot({path:outDir+'/dark-level-60.png'});
+  await p2.goto(url);await p2.waitForTimeout(2200);await p2.screenshot({path:outDir+'/dark-level-60.png'});
   ok(e2.length===0&&await p2.evaluate(()=>window.__clearpath.state.R===24),'level 60 renders on a small phone in dark mode');
   await browser.close();
   console.log(fails.length?`\n${fails.length} FAILED`:'\nAll checks passed');process.exit(fails.length?1:0);

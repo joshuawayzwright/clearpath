@@ -2,12 +2,12 @@
   "name": "clearpath",
   "version": "1.0.0",
   "private": true,
-  "description": "Clearpath: an ad-free arrow puzzle game with endless levels.",
+  "description": "Clearpath: an ad-free arrow puzzle game with endless levels, by The Solo Service Provider.",
   "scripts": {
     "test": "node --test tests/engine.test.js",
     "test:e2e": "node tests/e2e.js",
     "serve": "npx --yes http-server www -p 8080 -c-1",
-    "icons": "node scripts/make-icons.js && npx capacitor-assets generate --android --iconBackgroundColor '#16202A' --iconBackgroundColorDark '#0E141A' --splashBackgroundColor '#E7ECF1' --splashBackgroundColorDark '#0E141A'",
+    "icons": "node scripts/make-icons.js && npx capacitor-assets generate --android --iconBackgroundColor '#0A0A0A' --iconBackgroundColorDark '#0A0A0A' --splashBackgroundColor '#0A0A0A' --splashBackgroundColorDark '#0A0A0A'",
     "sync": "npx cap sync android",
     "android:debug": "npx cap sync android && cd android && ./gradlew assembleDebug",
     "android:release": "npx cap sync android && cd android && ./gradlew bundleRelease"

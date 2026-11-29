@@ -1,4 +1,4 @@
-package com.wrightwayz.clearpath;
+package au.com.thesoloserviceprovider.clearpath;
 
 import com.getcapacitor.BridgeActivity;
 

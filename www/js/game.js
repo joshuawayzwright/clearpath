@@ -13,7 +13,7 @@
   const $=id=>document.getElementById(id);
   const cv=$('cv'),ctx=cv.getContext('2d'),wrap=$('boardWrap'),overlay=$('overlay');
   const heartsEl=$('hearts'),hintBtn=$('hintBtn'),fitBtn=$('fitBtn'),sheet=$('sheet');
-  const heartSvg=c=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--danger)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5h2c.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
+  const heartSvg=c=>'<svg class="'+c+'" viewBox="0 0 24 24" aria-hidden="true"><path fill="var(--gold)" d="M12 21s-7.5-4.6-9.6-9.3C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.2 4.3 2.5h2c.7-1.3 2.2-2.5 4.3-2.5 3.7 0 5.8 3.9 4.3 7.2C19.5 16.4 12 21 12 21z"/></svg>';
   const starSvg=on=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="'+(on?'var(--star)':'var(--line)')+'" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8z"/></svg>';
 
   // ---------- sound & haptics ----------
@@ -294,6 +294,10 @@
   // pause audio when the app goes to the background
   document.addEventListener('visibilitychange',()=>{try{if(ac){document.hidden?ac.suspend():ac.resume()}}catch(e){}});
   if(native&&native.SplashScreen)setTimeout(()=>native.SplashScreen.hide(),150);
+  // publisher intro: shows the badge briefly at launch; tap to skip
+  const intro=$('intro');
+  if(intro){const close=()=>{if(intro.classList.contains('out'))return;intro.classList.add('out');setTimeout(()=>intro.hidden=true,500)};
+    intro.addEventListener('pointerdown',close);setTimeout(close,1600)}
 
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change',kick);
   new MutationObserver(kick).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});

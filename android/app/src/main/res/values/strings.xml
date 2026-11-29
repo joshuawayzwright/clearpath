@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">Clearpath</string>
     <string name="title_activity_main">Clearpath</string>
-    <string name="package_name">com.wrightwayz.clearpath</string>
-    <string name="custom_url_scheme">com.wrightwayz.clearpath</string>
+    <string name="package_name">au.com.thesoloserviceprovider.clearpath</string>
+    <string name="custom_url_scheme">au.com.thesoloserviceprovider.clearpath</string>
 </resources>

@@ -1,5 +1,9 @@
 # Google Play listing: Clearpath
 
+**Developer name:** The Solo Service Provider
+**Contact email:** hello@thesoloserviceprovider.com.au
+**Website:** https://thesoloserviceprovider.com.au
+
 **App name** (30 max): Clearpath: Arrow Puzzle
 
 **Short description** (80 max):
@@ -19,6 +23,8 @@ Clearpath has no ads. Not between levels, not for extra hints, not ever.
 • Pinch to zoom on big boards
 • Light and dark themes, sound and vibration switches
 • Works offline, no account, no data collected
+
+Made by The Solo Service Provider on the Gold Coast.
 
 **Category:** Puzzle
 **Tags:** Logic, Offline, Single player
