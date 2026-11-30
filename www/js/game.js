@@ -4,7 +4,7 @@
   const D=(()=>{let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
     if(!d||typeof d!=='object'){let old=1;try{old=parseInt(JSON.parse(localStorage.getItem('clearpath.level')||'1'),10)||1}catch(e){}
       d={level:old,best:old,stars:{},hints:3,sound:true,vib:true,daily:{},cleared:0,flawless:0}}
-    d.stars=d.stars||{};d.daily=d.daily||{};if(!(d.hints>=0))d.hints=3;d.level=Math.max(1,d.level|0);d.best=Math.max(d.level,d.best|0);
+    d.stars=d.stars||{};d.daily=d.daily||{};if(typeof d.tut!=='boolean')d.tut=(d.cleared|0)>0||(d.best|0)>1;if(!(d.hints>=0))d.hints=3;d.level=Math.max(1,d.level|0);d.best=Math.max(d.level,d.best|0);
     return d})();
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
   const today=()=>{const t=new Date();return t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate()};
@@ -54,10 +54,16 @@
     const arrows=g.arrows.map(a=>({id:a.id,cells:a.cells,gone:false,color:null,track:null}));
     arrows.forEach(a=>a.cells.forEach(([r,c])=>occ[r*C+c]=a.id));
     colorize(arrows,R,C,occ);
-    S={level,mode,R,C,arrows,occ,hearts:3,anims:[],hint:null,over:false,done:false,left:arrows.length,total:arrows.length,flash:null};
+    S={level,mode,R,C,arrows,occ,hearts:3,anims:[],hint:null,over:false,done:false,left:arrows.length,total:arrows.length,flash:null,tut:null};
     if(mode==='campaign'){D.level=level;D.best=Math.max(D.best,level);save()}
     overlay.hidden=true;view.z=1;view.tx=0;view.ty=0;
     $('tip').textContent=g.cols>=11?'Pinch or scroll to zoom. Drag to move around a zoomed board.':'Tap an arrow to slide it off the board. Blocked arrows cost a heart.';
+    // first-time tutorial on level 1: highlight one arrow that can leave
+    setCoach(null);
+    if(mode==='campaign'&&level===1&&!D.tut){
+      const free=S.arrows.find(a=>!firstBlocker(a,S.occ,S.R,S.C));
+      if(free){S.tut={step:1,id:free.id};setCoach('Tap the glowing arrow. It slides off the board the way it points.')}
+    }
     updateHud();layout();
   }
 
@@ -99,7 +105,8 @@
   function trackOf(a){
     if(a.track)return a.track;
     const[dr,dc]=headDir(a.cells),h=a.cells[a.cells.length-1],t=a.cells.slice();
-    for(let k=1;k<=Math.max(S.R,S.C)+a.cells.length+3;k++)t.push([h[0]+dr*k,h[1]+dc*k]);
+    // long enough for the whole arrow to travel past the edge: board size + 2 arrow lengths + margin
+    for(let k=1;k<=Math.max(S.R,S.C)+a.cells.length*2+6;k++)t.push([h[0]+dr*k,h[1]+dc*k]);
     a.rayLen=rayCells(a.cells,S.R,S.C).length;
     return a.track=t;
   }
@@ -115,7 +122,7 @@
   function drawArrow(a,d,color,alpha,extra){
     const cell=view.cell,track=trackOf(a),L=a.cells.length-1,ex=extra||0;
     const pts=[sample(track,d)];
-    for(let k=Math.floor(d)+1;k<d+L;k++)pts.push(P(track[k]));
+    for(let k=Math.floor(d)+1;k<d+L&&k<track.length;k++)pts.push(P(track[k]));
     const head=sample(track,d+L);pts.push(head);
     const i=Math.min(Math.floor(d+L),track.length-2),A=P(track[i]),B=P(track[i+1]);
     const len=Math.hypot(B[0]-A[0],B[1]-A[1])||1,ux=(B[0]-A[0])/len,uy=(B[1]-A[1])/len;
@@ -145,6 +152,8 @@
     for(let r=0;r<S.R;r++)for(let c=0;c<S.C;c++){if(S.occ[r*S.C+c]!==-1)continue;const[x,y]=P([r,c]);ctx.beginPath();ctx.arc(x,y,dot,0,Math.PI*2);ctx.fill()}
 
     const busy=new Set(S.anims.map(an=>an.a.id));
+    const tutA=S.tut&&S.tut.step===1&&!S.arrows[S.tut.id].gone&&!busy.has(S.tut.id)?S.arrows[S.tut.id]:null;
+    if(tutA)drawArrow(tutA,0,colors.glow,0.3+0.25*Math.sin(now/1000*5),cell*0.26);
     if(S.hint){const e=(now-S.hint.t0)/1000;
       if(e>2.4||S.arrows[S.hint.id].gone)S.hint=null;
       else drawArrow(S.arrows[S.hint.id],0,colors.glow,0.35+0.3*Math.sin(e*7),cell*0.24)}
@@ -166,7 +175,7 @@
       if(p>=1){drawArrow(a,0,colors.arrows[a.color],1);return false}
       drawArrow(a,an.dist*Math.sin(Math.PI*p),colors.danger,1);return true;
     });
-    if(S.anims.length||S.hint||flash)rafId=requestAnimationFrame(frame);
+    if(S.anims.length||S.hint||flash||tutA)rafId=requestAnimationFrame(frame);
     else checkEnd();
   }
 
@@ -190,7 +199,7 @@
   function showOverlay(stars,title,text,btn,fn,alt,altFn){
     $('ovStars').innerHTML=stars<0?'':[1,2,3].map(i=>starSvg(i<=stars)).join('');
     $('ovTitle').textContent=title;$('ovText').textContent=text;
-    const b=$('ovBtn'),a=$('ovAlt');b.textContent=btn;b.onclick=fn;a.textContent=alt;a.onclick=altFn;
+    const b=$('ovBtn'),a=$('ovAlt');b.textContent=btn;b.onclick=fn;a.hidden=!alt;a.textContent=alt||'';a.onclick=altFn||null;
     overlay.hidden=false;b.focus({preventScroll:true});
   }
 
@@ -212,13 +221,32 @@
     if(!blk){
       a.cells.forEach(([r,c])=>S.occ[r*S.C+c]=-1);trackOf(a);
       a.gone=true;S.left--;S.anims.push({type:'exit',a,t0:performance.now()});sfx.go();buzz(8);
+      advanceTutorial();
     } else {
-      S.hearts--;S.anims.push({type:'bump',a,t0:performance.now(),dist:Math.max(0.18,blk.dist-0.62)});
+      // during the first tutorial step a wrong tap is explained instead of costing a heart
+      if(S.tut&&S.tut.step===1)setCoach("That one's blocked: something is in its path. Try the glowing arrow first.");
+      else S.hearts--;S.anims.push({type:'bump',a,t0:performance.now(),dist:Math.max(0.18,blk.dist-0.62)});
       S.flash={id:blk.id,t0:performance.now()};sfx.bad();buzz(60);
       heartsEl.classList.remove('shake');void heartsEl.offsetWidth;heartsEl.classList.add('shake');
       if(S.hearts<=0)S.over=true;
     }
     updateHud();kick();
+  }
+
+  // ---------- tutorial coach ----------
+  const coach=$('coach');
+  function setCoach(text){coach.textContent=text||'';coach.hidden=!text}
+  function advanceTutorial(){
+    if(!S.tut)return;
+    if(S.tut.step===1){
+      const t=S.tut;t.step=2;D.tut=true;save();
+      setCoach('Nice! An arrow only leaves when its path to the edge is clear. Tapping a blocked arrow costs a heart.');
+      setTimeout(()=>{if(S.tut===t){S.tut=null;setCoach(null)}},6000);
+    } else {S.tut=null;setCoach(null)}
+  }
+  function howToPlay(){
+    sheet.hidden=true;
+    showOverlay(-1,'How to play','Tap an arrow to slide it off the board the way it points.\nIt only leaves if nothing is in its path. Tapping a blocked arrow costs a heart.\nClear every arrow to finish the level. Finish with all 3 hearts for 3 stars and a bonus hint.','Got it',()=>{overlay.hidden=true});
   }
 
   // pointer handling: tap = shoot, drag = pan (when zoomed), two fingers = pinch
@@ -279,6 +307,7 @@
   sheet.addEventListener('click',ev=>{if(ev.target===sheet)sheet.hidden=true});
   $('levelGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-l]');if(!b)return;sheet.hidden=true;startLevel(+b.dataset.l)});
   $('dailyBtn').addEventListener('click',()=>{sheet.hidden=true;startLevel(0,'daily')});
+  $('howBtn').addEventListener('click',howToPlay);
   function syncToggles(){
     $('soundBtn').setAttribute('aria-pressed',String(D.sound));$('soundBtn').textContent='Sound: '+(D.sound?'On':'Off');
     $('vibBtn').setAttribute('aria-pressed',String(D.vib));$('vibBtn').textContent='Vibration: '+(D.vib?'On':'Off');

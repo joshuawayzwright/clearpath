@@ -3,6 +3,8 @@
 **Developer name:** The Solo Service Provider
 **Contact email:** hello@thesoloserviceprovider.com.au
 **Website:** https://thesoloserviceprovider.com.au
+**Privacy policy URL:** https://thesoloserviceprovider.com.au/privacy.html#clearpath (live once solo-commerce PR #76 is merged and the site deployed)
+**Business:** Joshua Wright, sole trader, ABN 63 638 672 067, Gold Coast, Queensland
 
 **App name** (30 max): Clearpath: Arrow Puzzle
 

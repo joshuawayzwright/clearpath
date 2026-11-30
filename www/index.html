@@ -25,6 +25,7 @@
 
   <div class="board" id="boardWrap">
     <canvas id="cv" aria-label="Puzzle board. Tap an arrow to send it off the board."></canvas>
+    <div class="coach" id="coach" role="status" aria-live="polite" hidden></div>
     <button class="fit" id="fitBtn" hidden>Fit board</button>
     <div class="overlay" id="overlay" hidden>
       <div class="card">
@@ -55,6 +56,7 @@
       <button class="primary" id="dailyBtn">Play</button>
     </div>
     <div class="toggles">
+      <button id="howBtn">How to play</button>
       <button id="soundBtn" aria-pressed="true">Sound</button>
       <button id="vibBtn" aria-pressed="true">Vibration</button>
     </div>

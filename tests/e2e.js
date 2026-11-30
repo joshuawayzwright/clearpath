@@ -29,6 +29,14 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   const fontsOk=await pg.evaluate(async()=>{await document.fonts.ready;return document.fonts.check('700 20px Rajdhani')&&document.fonts.check('400 14px Inter')});
   ok(fontsOk,'bundled fonts load offline');
 
+  // first-time tutorial
+  ok(await pg.isVisible('#coach')&&/glowing arrow/.test(await pg.textContent('#coach')),'new players get the tutorial coach');
+  const blockedFirst=await pg.evaluate(()=>window.__clearpath.blockedTap());
+  if(blockedFirst){await tap(blockedFirst);await pg.waitForTimeout(450);
+    ok(await pg.evaluate(()=>window.__clearpath.state.hearts===3)&&/blocked/.test(await pg.textContent('#coach')),'a wrong tap during the tutorial is explained and costs no heart')}
+  {const p=await pg.evaluate(()=>window.__clearpath.freeTap());await tap(p);await pg.waitForTimeout(200)}
+  ok(/Nice!/.test(await pg.textContent('#coach'))&&await pg.evaluate(()=>JSON.parse(localStorage.getItem('clearpath.v2')).tut===true),'tutorial explains blocking after the first clear and is saved as done');
+
   // play levels 1-6 (level 5 is a hard level) with real taps
   for(let k=0;k<6;k++){
     for(let i=0;i<400;i++){const p=await pg.evaluate(()=>window.__clearpath.freeTap());if(!p)break;await tap(p);await pg.waitForTimeout(20)}
@@ -56,6 +64,11 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   // Android back button: closes the menu first, then exits
   await pg.click('#menuBtn');await pg.waitForTimeout(150);
   ok(await pg.isVisible('#sheet'),'menu opens');
+  await pg.click('#howBtn');await pg.waitForTimeout(150);
+  ok(!(await pg.isVisible('#sheet'))&&(await pg.textContent('#ovTitle'))==='How to play'&&!(await pg.isVisible('#ovAlt')),'How to play shows the rules');
+  await pg.click('#ovBtn');await pg.waitForTimeout(100);
+  ok(!(await pg.isVisible('#overlay')),'How to play closes');
+  await pg.click('#menuBtn');await pg.waitForTimeout(150);
   ok(await pg.evaluate(()=>{const i=document.querySelector('.publisher img');return i.naturalWidth>0&&i.alt==='The Solo Service Provider'}),'menu shows the publisher badge');
   await pg.screenshot({path:outDir+'/menu.png'});
   await pg.evaluate(()=>window.__native.back());await pg.waitForTimeout(100);
@@ -88,6 +101,14 @@ const fails=[];const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)fails.p
   await p2.addInitScript(()=>localStorage.setItem('clearpath.v2',JSON.stringify({level:60,best:60,stars:{},hints:3,sound:true,vib:true,daily:{},cleared:59,flawless:10})));
   await p2.goto(url);await p2.waitForTimeout(2200);await p2.screenshot({path:outDir+'/dark-level-60.png'});
   ok(e2.length===0&&await p2.evaluate(()=>window.__clearpath.state.R===24),'level 60 renders on a small phone in dark mode');
+  ok(!(await p2.isVisible('#coach')),'returning players skip the tutorial');
+  // regression: long arrows leaving the board used to overrun their animation path and throw
+  for(let i=0;i<600;i++){const t=await p2.evaluate(()=>window.__clearpath.freeTap());if(!t)break;
+    const vis=await p2.evaluate(({x,y})=>{const r=document.getElementById('cv').getBoundingClientRect();return x>r.left&&y>r.top&&x<r.right&&y<r.bottom},t);
+    if(!vis){await p2.evaluate(()=>{const v=window.__clearpath.view;v.z=1;v.tx=0;v.ty=0});continue}
+    await p2.touchscreen.tap(t.x,t.y);await p2.waitForTimeout(15)}
+  await p2.waitForTimeout(2000);
+  ok(e2.length===0&&await p2.evaluate(()=>window.__clearpath.state.left===0),'a full level-60 board (long arrows) clears with no errors'+(e2.length?': '+e2.join(' | '):''));
   await browser.close();
   console.log(fails.length?`\n${fails.length} FAILED`:'\nAll checks passed');process.exit(fails.length?1:0);
 })().catch(e=>{console.error(e);process.exit(1)});

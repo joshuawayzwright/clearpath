@@ -1,6 +1,8 @@
 # Clearpath privacy policy
 
-Clearpath is published by The Solo Service Provider.
+Clearpath is published by The Solo Service Provider (Joshua Wright, sole trader, ABN 63 638 672 067, Gold Coast, Queensland).
+
+The live version of this policy is at https://thesoloserviceprovider.com.au/privacy.html#clearpath.
 
 Last updated: 29 November 2026
 

@@ -71,12 +71,21 @@ Copy changes from `www/` into the Android project with `npm run sync`. Open the 
      keyPassword=...
      ```
    - **On GitHub:** add these repository secrets: `ANDROID_KEYSTORE_BASE64` (output of `base64 -w0 clearpath.keystore`), `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`.
-3. **Raise the version for each upload.** Increase `versionCode` (and usually `versionName`) in `android/app/build.gradle`.
+3. **Release with a version tag.** Google Play needs a higher version code on every upload. Don't edit it by hand; tag the commit instead:
+   ```bash
+   git tag v1.0.0 && git push origin v1.0.0
+   ```
+   The **Android build** workflow then:
+   - sets the version name to `1.0.0` and the version code to `10000` (major×10000 + minor×100 + patch)
+   - builds the signed AAB
+   - creates a GitHub release with the AAB and a test APK attached
+
+   Use `v1.0.1` for a fix and `v1.1.0` for new features. Minor and patch go up to 99.
 4. **Set up the listing in the [Play Console](https://play.google.com/console).**
    - Create the app.
    - Upload the AAB to internal testing first.
    - Use the text, icon and screenshots in `store/`.
-   - Host `PRIVACY.md` at a public URL and enter it as the privacy policy.
+   - Privacy policy URL: `https://thesoloserviceprovider.com.au/privacy.html#clearpath`. It's added to the website's Privacy Notice in solo-commerce PR #76, and goes live when that's merged and deployed.
    - **Data safety:** the app collects and shares no data.
    - **Ads:** the app contains no ads.
 5. **Package name.** It is `au.com.thesoloserviceprovider.clearpath`, matching the SOLO app's `au.com.thesoloserviceprovider.solo`. It can't change after publishing.
